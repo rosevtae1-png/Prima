@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>San Valentín 💕 Prima</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, sans-serif;
+}
+
+body{
+height:100vh;
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+background:url("FONDO.jpg") center/cover no-repeat;
+}
+
+/* Capa suave beige */
+body::before{
+content:"";
+position:absolute;
+width:100%;
+height:100%;
+background:rgba(255,245,235,0.75);
+backdrop-filter:blur(5px);
+}
+
+.section{
+display:none;
+position:absolute;
+width:100%;
+height:100%;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+z-index:2;
+text-align:center;
+}
+
+.active{
+display:flex;
+animation:fade 1s;
+}
+
+@keyframes fade{
+from{opacity:0;}
+to{opacity:1;}
+}
+
+.cartel{
+background:#fffaf5;
+padding:30px;
+border-radius:25px;
+box-shadow:0 0 30px rgba(255,192,203,0.6);
+max-width:520px;
+color:#8b5e5e;
+}
+
+button{
+padding:12px 25px;
+border:none;
+border-radius:25px;
+margin:10px;
+font-weight:bold;
+cursor:pointer;
+background:#f8c8dc;
+color:white;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.1);
+}
+
+.no{
+background:#f5e6d3;
+color:#8b5e5e;
+}
+
+/* ERROR */
+#error{
+background:#fff;
+color:#d6336c;
+font-size:28px;
+}
+
+/* Gatito */
+.gatito{
+font-size:80px;
+animation:latido 1.5s infinite;
+}
+
+@keyframes latido{
+0%{transform:scale(1);}
+50%{transform:scale(1.15);}
+100%{transform:scale(1);}
+}
+
+/* Estrellas */
+.estrellas span{
+position:absolute;
+color:#ffd700;
+animation:flotar 4s linear infinite;
+}
+
+@keyframes flotar{
+0%{transform:translateY(0);opacity:1;}
+100%{transform:translateY(-300px);opacity:0;}
+}
+
+.typewriter{
+white-space:pre-wrap;
+}
+
+</style>
+</head>
+
+<body>
+
+<audio id="musica" loop>
+<source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+</audio>
+
+<!-- INICIO -->
+<div id="inicio" class="section active">
+<div class="cartel">
+<h2>¿Quieres abrir tu sorpresa de San Valentín? 💕</h2>
+<button id="siBtn">Sí 💖</button>
+<button class="no" onclick="mostrarError()">No</button>
+</div>
+</div>
+
+<!-- GATITO -->
+<div id="gatito" class="section">
+<div class="gatito">🐱✨</div>
+<p>Toca otra vez para ver tu carta 💌</p>
+<div class="estrellas"></div>
+</div>
+
+<!-- CARTA -->
+<div id="carta" class="section">
+<div class="cartel">
+<h2>💌 Feliz Día de la Amistad 💕</h2>
+<p id="contador"></p>
+<p class="typewriter">
+Feliz día de la amistad a mi hermosa prima, mi compañera de recuerdos, risas y momentos inolvidables. Desde aquel 1 de septiembre de 2011 hemos compartido años llenos de cariño, apoyo y complicidad. Gracias por ser esa persona especial que siempre está cuando la necesito, por cada abrazo sincero y cada palabra que reconforta el corazón. Eres más que una prima, eres una amiga verdadera, una parte importante de mi vida. Que este San Valentín celebre nuestra amistad eterna, porque lo nuestro no es solo familia… es amor del bonito, del que dura para siempre. 💕✨
+</p>
+</div>
+</div>
+
+<!-- ERROR -->
+<div id="error" class="section">
+<div class="cartel">
+<h2>ERROR 404 ❌</h2>
+<p>No disponible esta opción 💔</p>
+<button onclick="reinicio()">Reiniciar</button>
+</div>
+</div>
+
+<script>
+
+/* Mostrar sección */
+function mostrar(id){
+document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+}
+
+/* Botón Sí difícil */
+let siBtn=document.getElementById("siBtn");
+siBtn.addEventListener("mouseover",function(){
+let x=Math.random()*200-100;
+let y=Math.random()*200-100;
+siBtn.style.transform=`translate(${x}px,${y}px)`;
+});
+
+/* Música al primer click */
+document.body.addEventListener("click",function(){
+document.getElementById("musica").play();
+},{once:true});
+
+/* Cuando logra tocar Sí */
+siBtn.addEventListener("click",function(){
+mostrar("gatito");
+});
+
+/* Tocar gatito -> carta */
+document.getElementById("gatito").addEventListener("click",function(){
+mostrar("carta");
+});
+
+/* Error */
+function mostrarError(){
+mostrar("error");
+}
+
+/* Reinicio */
+function reinicio(){
+mostrar("inicio");
+}
+
+/* Contador desde 1 sep 2011 */
+function actualizar(){
+let inicio=new Date("2011-09-01T00:00:00");
+let ahora=new Date();
+let diff=ahora-inicio;
+
+let years=Math.floor(diff/(1000*60*60*24*365.25));
+let days=Math.floor(diff/(1000*60*60*24));
+let h=Math.floor((diff/(1000*60*60))%24);
+let m=Math.floor((diff/(1000*60))%60);
+let s=Math.floor((diff/1000)%60);
+
+document.getElementById("contador").innerHTML=
+years+" años 💕 | "+days+" días | "+h+"h "+m+"m "+s+"s";
+}
+
+setInterval(actualizar,1000);
+
+/* Estrellitas */
+let estrellas=document.querySelector(".estrellas");
+for(let i=0;i<25;i++){
+let span=document.createElement("span");
+span.innerHTML="⭐";
+span.style.left=Math.random()*100+"%";
+span.style.top=Math.random()*100+"%";
+span.style.position="absolute";
+span.style.animationDuration=(Math.random()*3+2)+"s";
+estrellas.appendChild(span);
+}
+
+</script>
+
+</body>
+</html>
